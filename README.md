@@ -6,14 +6,7 @@ Automated UI tests for the login page of [saucedemo.com](https://www.saucedemo.c
 
 | ID | Test case | Expected result |
 | --- | --- | --- |
-| TC-001 | Fill username and password | Both fields show the typed values |
-| TC-002 | Log in without a username | Error message "is required", stay on login page |
-| TC-003 | Log in without a password | Error message "is required", stay on login page |
-| TC-004 | Log in with both fields blank | Error message "is required", stay on login page |
-| TC-005 | Log in with valid users (`standard_user`, `performance_glitch_user`, `visual_user`) | Login succeeds, leaves the login page |
-| TC-006 | Log in with invalid users (`locked_out_user`, wrong username/password) | Error message shown, stay on login page |
 
-TC-005 and TC-006 run once per user, using the data in `src/test-data/users.js`.
 
 ## Project structure
 

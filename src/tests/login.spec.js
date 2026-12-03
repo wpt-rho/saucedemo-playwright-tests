@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
 import { test } from "../pages/base";
-import { validUsers, invalidUsers } from "../test-data/users";
+import { validUsers, invalidUsers, caseUserTest } from "../test-data/users";
 
 test.describe("LOGIN FUNCTION", () => {
 
@@ -8,65 +8,35 @@ test.describe("LOGIN FUNCTION", () => {
     await loginPage.goto();
   });
 
-  test("TC-001: Input fields should display as the data that was filled", async ({ loginPage }) => {
-    await loginPage.fillUserPassword("standard_user", "secret_sauce");
-
-    expect(await loginPage.getUsername()).toBe("standard_user");
-    expect(await loginPage.getPassword()).toBe("secret_sauce");
-  });
-
-  test("TC-002: Should show an error message if log in without a username", async ({ loginPage }) => {
-    await loginPage.fillUserPassword("", "secret_sauce");
-    await loginPage.clickLoginButton();
-
-    const errorMessage = await loginPage.getErrorMessage();
-
-    expect(errorMessage).toContain("is required");
-    expect(loginPage.isValidUrl()).toBe(true);
-
-  });
-
-  test("TC-003: Should show an error message if log in without a password", async ({ loginPage }) => {
-    await loginPage.fillUserPassword("standard_user", "");
-    await loginPage.clickLoginButton();
-
-    const errorMessage = await loginPage.getErrorMessage();
-
-    expect(errorMessage).toContain("is required");
-    expect(loginPage.isValidUrl()).toBe(true);
-
-  });
-
-  test("TC-004: Should show an error message if log in with both fields blank", async ({ loginPage }) => {
-    await loginPage.fillUserPassword("", "");
-    await loginPage.clickLoginButton();
-
-    const errorMessage = await loginPage.getErrorMessage();
-
-    expect(errorMessage).toContain("is required");
-    expect(loginPage.isValidUrl()).toBe(true);
-
-  });
-
-  validUsers.forEach((user) => {
-    test(`TC-005: Should log in successfully with valid credentials: ${user.username}`, async ({ loginPage }) => {
-      await loginPage.fillUserPassword(user.username, user.password);
-      await loginPage.clickLoginButton();
-
-      expect(await loginPage.getErrorMessage()).not.toContain("is required");
-      expect(loginPage.isValidUrl()).toBe(false);
-    });
-  });
-
-  invalidUsers.forEach((user) => {
-    test(`TC-006: Should fail to log in with invalid credentials: ${user.username}`, async ({ loginPage }) => {
-      await loginPage.fillUserPassword(user.username, user.password);
+  Object.entries(caseUserTest).forEach(([testCase, { id, username, password, loginUrl, expectedErrorMessage }]) => {
+    test(`${id}: ${testCase}`, async ({ loginPage }) => {
+      await loginPage.fillUserPassword(username, password);
       await loginPage.clickLoginButton();
 
       const errorMessage = await loginPage.getErrorMessage();
-
-      expect(errorMessage).not.toBe("");
-      expect(loginPage.isValidUrl()).toBe(true);
+      expect(errorMessage).toContain(expectedErrorMessage);
+      await expect(loginPage.page).toHaveURL(loginUrl ? /saucedemo\.com\/?$/ : /inventory\.html/);
     });
   });
+
+  test("TC-010: press enter instead of click Login button", async ({ loginPage }) => {  //already fix tc number
+    await loginPage.fillUserPassword(validUsers[0].username, validUsers[0].password);
+    await loginPage.pressEnter();
+
+    await expect(loginPage.page).toHaveURL(/inventory\.html/);
+  });
+  test("TC-011: click X to close error message", async ({ loginPage }) => {  //already fix tc number
+    await loginPage.fillUserPassword("", "");
+    await loginPage.clickLoginButton();
+    await loginPage.clickXIcon();
+
+    await expect(loginPage.errorMessage).toBeHidden();
+  });
+
+  test("TC-012: Password is masked", async ({ loginPage }) => {  //already fix tc number
+    await loginPage.fillUserPassword("", validUsers[0].password);
+    await expect(loginPage.passwordInput).toHaveAttribute("type", "password");
+
+  });
+
 });

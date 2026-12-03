@@ -4,52 +4,56 @@ import { removeSlashUrl } from "../utils/index";
 export class LoginPage {
     baseURL = "https://www.saucedemo.com";
 
-    locatorUsername = "#user-name";
-    locatorPassword = "#password";
-    locatorLoginButton = "#login-button";
-    locatorErrorMessage = "[data-test='error']";
+    // locatorUsername = "#user-name";
+    // locatorPassword = "#password";
+    // locatorLoginButton = "#login-button";
+    // locatorErrorMessage = "[data-test='error']";
 
     /**
      * @param {Page} page
      */
     constructor(page) {
         this.page = page;
-        // this.usernameInput = page.locator("#user-name");
-        // this.passwordInput = page.locator("#password");
-        // this.loginButton = page.locator("#login-button");
+        this.usernameInput = page.locator("#user-name");
+        this.passwordInput = page.locator("#password");
+        this.loginButton = page.locator("#login-button");
+        this.errorMessage = page.locator("[data-test='error']");
+        this.xIcon = page.locator("[data-icon='xmark']");
     }
 
     async goto() {
         await this.page.goto(this.baseURL);
     }
     async fillUserPassword(username, password) {
-        await this.page.locator(this.locatorUsername).fill(username);
-        await this.page.locator(this.locatorPassword).fill(password);
+        await this.usernameInput.fill(username);
+        await this.passwordInput.fill(password);
     }
 
     async clickLoginButton() {
-        await this.page.locator(this.locatorLoginButton).click();
+        await this.loginButton.click();
     }
 
     async getUsername() {
-        return await this.page.locator(this.locatorUsername).inputValue();
+        return await this.usernameInput.inputValue();
     }
 
     async getPassword() {
-        return await this.page.locator(this.locatorPassword).inputValue();
+        return await this.passwordInput.inputValue();
     }
 
     async getErrorMessage() {
         try {
-            return await this.page.locator(this.locatorErrorMessage).textContent({ timeout: 1000 }) || "";
+            return await this.errorMessage.textContent({ timeout: 1000 }) || "";
         } catch (error) { }
         return "";
     }
 
-    isValidUrl() {
-        const url = removeSlashUrl(this.page.url());
-        // console.log(url, this.baseURL);
-        // console.log(url === this.baseURL);
-        return url === this.baseURL;
+    async pressEnter() {
+        await this.page.keyboard.press("Enter");
     }
+
+    async clickXIcon() {
+        await this.xIcon.click();
+    }
+
 }
