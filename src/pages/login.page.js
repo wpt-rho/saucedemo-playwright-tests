@@ -56,4 +56,9 @@ export class LoginPage {
         await this.xIcon.click();
     }
 
+    async login(username, password) {
+        await this.fillUserPassword(username, password);
+        await this.clickLoginButton();
+    }
+
 }
