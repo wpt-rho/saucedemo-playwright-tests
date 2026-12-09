@@ -203,16 +203,17 @@ test.describe("PRODUCT PAGE", () => {
       await loginPage.login(problemUsers[0].username, problemUsers[0].password);
     });
 
-    // test("TC-035: Other user type: every product image is different", async ({ productPage }) => {
-    test.fail("TC-035: Other user type: every product image is different", async ({ productPage }) => {
-      // chk if have 6 product items
-      await expect(productPage.productItems).toHaveCount(6);
-      const count = await productPage.productItems.count();
-      const images = await productPage.productImage.all();
-      const sources = await Promise.all(images.map(image => image.getAttribute("src")));
+    test.fail("TC-035: Other user type: every product image is different",
+      { annotation: { type: "bug", description: "bug prepared by Saucedemo for problem user" } },
+      async ({ productPage }) => {
+        // chk if have 6 product items
+        await expect(productPage.productItems).toHaveCount(6);
+        const count = await productPage.productItems.count();
+        const images = await productPage.productImage.all();
+        const sources = await Promise.all(images.map(image => image.getAttribute("src")));
 
-      expect(new Set(sources).size).toBe(count);
-    });
+        expect(new Set(sources).size).toBe(count);
+      });
 
 
   })
