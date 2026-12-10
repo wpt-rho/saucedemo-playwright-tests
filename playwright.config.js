@@ -33,7 +33,7 @@ export default defineConfig({
     trace: "on",
     screenshot: "on",
     headless: false,
-    testIdAttribute: "data-test",
+    testIdAttribute: "data-test,data-icon",
   },
 
   /* Configure projects for major browsers */

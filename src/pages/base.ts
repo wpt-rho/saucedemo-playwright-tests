@@ -3,12 +3,14 @@ import { LoginPage } from "./login.page";
 import { ProductPage } from "./product.page";
 import { CartPage } from "./cart.page";
 import { MenuPage } from "./menu.page";
+import { CheckoutInfoPage } from "./checkout_info.page";
 
 type baseFixtures = {
     loginPage: LoginPage,
     productPage: ProductPage,
     cartPage: CartPage,
     menuPage: MenuPage,
+    checkoutInfoPage: CheckoutInfoPage,
 };
 
 export const test = base.extend<baseFixtures>({
@@ -24,4 +26,7 @@ export const test = base.extend<baseFixtures>({
     menuPage: async ({ page }, use) => {
         await use(new MenuPage(page));
     },
+    checkoutInfoPage: async ({ page }, use) => {
+        await use(new CheckoutInfoPage(page));
+    }
 });
