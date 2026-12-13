@@ -129,5 +129,22 @@ test.describe("CHECKOUT INFORMATION PAGE", () => {
         await expect(checkoutInfoPage.page).toHaveURL(/checkout-step-two\.html/);
       });
   });
+  test.describe("Error User", () => {
+    test.fail("TC-064: error_user: Last Name keeps typed value and form continues",
+      { annotation: { type: "bug", description: "error_user: Last Name field does not keep the typed value; but can continue" } },
+      async ({ loginPage, productPage, cartPage, checkoutInfoPage }) => {
+        await loginPage.goto();
+        await loginPage.login(problemUsers[1].username, problemUsers[1].password);
+        await productPage.clickAddButton(0);
+        await productPage.clickCart();
+        await cartPage.checkout();
+        await checkoutInfoPage.fillCheckoutInfo("John", "Doe", "20000");
+
+        await expect(checkoutInfoPage.lastNameInput).toHaveValue("Doe");
+
+        await checkoutInfoPage.clickContinue();
+        await expect(checkoutInfoPage.page).toHaveURL(/checkout-step-two\.html/);
+      });
+  });
 
 });
