@@ -6,8 +6,9 @@ test.describe("CHECKOUT INFORMATION PAGE", () => {
   test.describe("Normal User", () => {
 
     test.beforeEach(async ({ loginPage, productPage, cartPage, checkoutInfoPage }) => {
-      await loginPage.goto();
-      await loginPage.login(validUsers[0].username, validUsers[0].password);
+      // await loginPage.goto();
+      // await loginPage.login(validUsers[0].username, validUsers[0].password);
+      await productPage.goto();
       await productPage.clickAddButton(0);
       await productPage.clickCart();
       await cartPage.checkout();
@@ -110,6 +111,8 @@ test.describe("CHECKOUT INFORMATION PAGE", () => {
       });
   });
   test.describe("Problem User", () => {
+    test.use({ storageState: { cookies: [], origins: [] } })
+
     test.beforeEach(async ({ loginPage, productPage, cartPage, checkoutInfoPage }) => {
       await loginPage.goto();
       await loginPage.login(problemUsers[0].username, problemUsers[0].password);
@@ -130,6 +133,8 @@ test.describe("CHECKOUT INFORMATION PAGE", () => {
       });
   });
   test.describe("Error User", () => {
+    test.use({ storageState: { cookies: [], origins: [] } })
+
     test.fail("TC-064: error_user: Last Name keeps typed value and form continues",
       { annotation: { type: "bug", description: "error_user: Last Name field does not keep the typed value; but can continue" } },
       async ({ loginPage, productPage, cartPage, checkoutInfoPage }) => {

@@ -2,6 +2,8 @@ import { expect } from "@playwright/test";
 import { test } from "../pages/base";
 import { validUsers } from "../test-data/users";
 
+test.use({ storageState: { cookies: [], origins: [] } })
+
 const LOGIN_URL = /saucedemo\.com\/?$/;
 const notLoggedInError = (path) => `Epic sadface: You can only access '${path}' when you are logged in.`;
 
@@ -27,7 +29,6 @@ test.describe("AUTHENTICATION & SESSION", () => {
   });
 
   test.describe("Log out", () => {
-
     test.beforeEach(async ({ loginPage, menuPage }) => {
       await loginPage.goto();
       await loginPage.login(validUsers[0].username, validUsers[0].password);

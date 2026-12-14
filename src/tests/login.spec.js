@@ -2,6 +2,8 @@ import { expect } from "@playwright/test";
 import { test } from "../pages/base";
 import { validUsers, invalidUsers, caseUserTest } from "../test-data/users";
 
+test.use({ storageState: { cookies: [], origins: [] } })
+
 test.describe("LOGIN FUNCTION", () => {
 
   test.beforeEach(async ({ loginPage }) => {

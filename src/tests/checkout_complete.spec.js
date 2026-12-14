@@ -6,8 +6,9 @@ import { readPDFText } from "../utils/readpdf";
 test.describe("CHECKOUT COMPLETE PAGE", () => {
 
   test.beforeEach(async ({ loginPage, checkoutInfoPage, productPage, cartPage, checkoutOverviewPage }) => {
-    await loginPage.goto();
-    await loginPage.login(validUsers[0].username, validUsers[0].password);
+    // await loginPage.goto();
+    // await loginPage.login(validUsers[0].username, validUsers[0].password);
+    await productPage.goto();
     await productPage.clickAddButton(0);
     await productPage.clickCart();
     await cartPage.checkout();
@@ -69,8 +70,9 @@ test.describe("CHECKOUT COMPLETE PAGE", () => {
 
 test.describe("CHECKOUT COMPLETE PAGE - open without finishing checkout", () => {
   test.fail("TC-080: Cannot open Checkout Complete without finishing checkout", async ({ loginPage, checkoutCompletePage, productPage }) => {
-    await loginPage.goto();
-    await loginPage.login(validUsers[0].username, validUsers[0].password);
+    // await loginPage.goto();
+    // await loginPage.login(validUsers[0].username, validUsers[0].password);
+    await productPage.goto();
     await productPage.clickAddButton(0);
 
     await checkoutCompletePage.goComplete();

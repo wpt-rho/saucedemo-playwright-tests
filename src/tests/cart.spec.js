@@ -4,9 +4,10 @@ import { validUsers, problemUsers } from "../test-data/users";
 
 test.describe("CART PAGE", () => {
 
-  test.beforeEach(async ({ loginPage }) => {
-    await loginPage.goto();
-    await loginPage.login(validUsers[0].username, validUsers[0].password);
+  test.beforeEach(async ({ loginPage, productPage }) => {
+    // await loginPage.goto();
+    // await loginPage.login(validUsers[0].username, validUsers[0].password);
+    await productPage.goto();
   });
 
   test("TC-036: Cart shows the added product with the same name and price", async ({ productPage, cartPage }) => {

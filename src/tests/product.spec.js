@@ -6,9 +6,10 @@ test.describe("PRODUCT PAGE", () => {
 
   test.describe("Normal User", () => {
 
-    test.beforeEach(async ({ loginPage }) => {
-      await loginPage.goto();
-      await loginPage.login(validUsers[0].username, validUsers[0].password);
+    test.beforeEach(async ({ loginPage, productPage }) => {
+      // await loginPage.goto();
+      // await loginPage.login(validUsers[0].username, validUsers[0].password);
+      await productPage.goto();
     });
 
     test("TC-018: Each product shows name, image, description, price and Add to cart button", async ({ productPage }) => {
@@ -198,6 +199,8 @@ test.describe("PRODUCT PAGE", () => {
   })
 
   test.describe("Problem User", () => {
+    test.use({ storageState: { cookies: [], origins: [] } })
+
     test.beforeEach(async ({ loginPage }) => {
       await loginPage.goto();
       await loginPage.login(problemUsers[0].username, problemUsers[0].password);

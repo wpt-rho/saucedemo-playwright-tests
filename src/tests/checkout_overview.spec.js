@@ -6,9 +6,10 @@ import { allProducts, caseProductTest } from "../test-data/products";
 test.describe("CHECKOUT OVERVIEW PAGE", () => {
   test.describe("Normal User", () => {
 
-    test.beforeEach(async ({ loginPage }) => {
-      await loginPage.goto();
-      await loginPage.login(validUsers[0].username, validUsers[0].password);
+    test.beforeEach(async ({ loginPage, productPage }) => {
+      // await loginPage.goto();
+      // await loginPage.login(validUsers[0].username, validUsers[0].password);
+      await productPage.goto();
     });
 
     test("TC-065: Finish to Checkout Complete page", async ({ checkoutInfoPage, productPage, cartPage, checkoutOverviewPage }) => {
@@ -135,6 +136,8 @@ test.describe("CHECKOUT OVERVIEW PAGE", () => {
       });
   });
   test.describe("Error User", () => {
+    test.use({ storageState: { cookies: [], origins: [] } })
+
     test.fail("TC-073: error_user can press Finish to go Checkout Complete page",
       { annotation: { type: "bug", description: "error_user: clicking Finish does nothing, no error message; stays on checkout-step-two" } },
       async ({ loginPage, productPage, cartPage, checkoutInfoPage, checkoutOverviewPage }) => {

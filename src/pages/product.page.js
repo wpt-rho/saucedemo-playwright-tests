@@ -66,5 +66,7 @@ export class ProductPage {
     async refresh() {
         await this.page.reload();
     }
-
+    async goto() {
+        await this.page.goto(this.baseURL + '/inventory.html')
+    }
 }
