@@ -5,6 +5,7 @@ import { CartPage } from "./cart.page";
 import { MenuPage } from "./menu.page";
 import { CheckoutInfoPage } from "./checkout_info.page";
 import { CheckoutOverviewPage } from "./checkout_overview.page";
+import { CheckoutCompletePage } from "./checkout_complete.page";
 
 type baseFixtures = {
     loginPage: LoginPage,
@@ -13,6 +14,7 @@ type baseFixtures = {
     menuPage: MenuPage,
     checkoutInfoPage: CheckoutInfoPage,
     checkoutOverviewPage: CheckoutOverviewPage,
+    checkoutCompletePage: CheckoutCompletePage,
 };
 
 export const test = base.extend<baseFixtures>({
@@ -34,4 +36,7 @@ export const test = base.extend<baseFixtures>({
     checkoutOverviewPage: async ({ page }, use) => {
         await use(new CheckoutOverviewPage(page));
     },
+    checkoutCompletePage: async ({ page }, use) => {
+        await use(new CheckoutCompletePage(page));
+    }
 });
