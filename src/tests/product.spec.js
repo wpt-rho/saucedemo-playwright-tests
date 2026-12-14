@@ -170,6 +170,7 @@ test.describe("PRODUCT PAGE", () => {
     test("TC-033: Add to cart/ Remove on detail page updates button and cart badge", async ({ productPage }) => {
       await productPage.clickProductName(0);
       await expect(productPage.page).toHaveURL("https://www.saucedemo.com/inventory-item.html?id=4");
+      await expect(productPage.backButton).toBeVisible();
       await expect(productPage.productAddButton).toBeVisible();
       // Add to cart
       await productPage.clickAddButton(0);
