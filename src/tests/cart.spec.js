@@ -62,8 +62,7 @@ test.describe("CART PAGE", () => {
     await expect(cartPage.productItems).toHaveCount(0);
     await expect(cartPage.cartBadge).not.toBeVisible();
   });
-  // Result is not consistent: browser sometimes restores the form on Back
-  test.skip("TC-039: Removed item shows 'Add to cart' again on product pages", async ({ productPage, cartPage }) => {
+  test("TC-039: Removed item shows 'Add to cart' again on product pages", async ({ productPage, cartPage }) => {
     await productPage.clickAddButton(0);
     await expect(productPage.productRemoveButton).toHaveCount(1);
 

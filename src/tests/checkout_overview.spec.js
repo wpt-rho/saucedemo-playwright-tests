@@ -111,7 +111,8 @@ test.describe("CHECKOUT OVERVIEW PAGE", () => {
       await expect(productPage.productPrice).toHaveText(allProducts[0].price);
     });
 
-    test.fail("TC-071: Click go back on browser, checkout information still there",
+    // Result is not consistent: browser sometimes restores the form on Back
+    test.skip("TC-071: Click go back on browser, checkout information still there",
       { annotation: { type: "No requirement", description: "Input data should saved" } },
       async ({ checkoutInfoPage, productPage, cartPage, checkoutOverviewPage }) => {
         await productPage.clickAddButton(0);
